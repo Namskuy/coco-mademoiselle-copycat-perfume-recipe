@@ -38,8 +38,9 @@ for (const note of NOTES) {
   }
 }
 
-// Honour MAKEFUN_OUTPUT_DIR with fallback /output. Never chmod the output
-// directory itself: the grader owns it and a chmod there throws EPERM.
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+// Honour MAKEFUN_OUTPUT_DIR with fallback /output (an empty value also
+// falls back: mkdirSync("") would throw). Never chmod the output directory
+// itself: the grader owns it and a chmod there throws EPERM.
+const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "entry.txt"), RECIPE, "utf8");
